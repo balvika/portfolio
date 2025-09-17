@@ -1,0 +1,347 @@
+$primary-color: #6c63ff;
+$secondary-color: #a277ff;
+$background-dark: #1a1a2e;
+$background-medium: #16213e;
+$background-light: #0f3460;
+$text-color: #e6e6e6;
+$text-light: #ffffff;
+
+
+@mixin responsive-grid($columns) {
+    display: grid;
+    grid-template-columns: repeat($columns, 1fr);
+    gap: 30px;
+
+    @if $columns >1 {
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin card-styles {
+    background-color: $background-medium;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+@mixin hover-effect {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba($primary-color, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: $background-dark;
+    color: $text-color;
+    line-height: 1.6;
+    padding: 0;
+    margin: 0;
+}
+
+header {
+    background-color: $background-medium;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    img {
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    nav {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        
+        ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        a {
+            color: $text-color;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+
+            &:hover {
+                background-color: $primary-color;
+            }
+        }
+    }
+}
+
+
+
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+section {
+    margin-bottom: 50px;
+}
+
+h1,
+h2,
+h3 {
+    color: $text-light;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 36px;
+    color: $secondary-color;
+}
+
+h2 {
+    text-align: center;
+    font-size: 40px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid $primary-color;
+    display: inline-block;
+    font-weight: 200;
+
+}
+
+h3 {
+    font-size: 24px;
+    color: $secondary-color;
+    text-align: center;
+}
+
+h5 {
+    text-align: center;
+    font-size: 40px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid $primary-color;
+    display: inline-block;
+    font-family: 'Courier New', Courier, monospace;
+}
+p {
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+#about {
+    background-color: $background-medium;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#experience {
+    text-align: center;
+}
+
+.projects-grid {
+    @include responsive-grid(2);
+    margin-top: 30px;
+}
+
+.project-card {
+    @include card-styles;
+
+    &:hover {
+        @include hover-effect;
+    }
+
+    img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+}
+
+#skills {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.skill-row {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.skill-card {
+    @include card-styles;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center; 
+
+    img {
+        object-fit: cover;
+        border-radius: 8px;
+        margin: 0 auto; 
+        display: block; 
+    }
+
+    figure {
+        display: flex;
+        flex-direction: column;
+        align-items: center; 
+        width: 100%;
+    }
+}
+    figcaption {
+        color: $secondary-color;
+        font-style: italic;
+        text-align: center; 
+        margin-top: 10px;
+    }
+
+aside {
+    padding: 30px;
+    margin-bottom: 40px;
+
+    h3 {
+        color: $secondary-color;
+    }
+
+    ul {
+        list-style: none;
+        margin-top: 20px;
+        @include flex-center;
+        gap: 20px;
+
+        // @media (max-width: 768px) {
+        //   flex-direction: column;
+        //   gap: 10px;
+        // }
+    }
+
+    li {
+        margin-bottom: 10px;
+    }
+
+    a {
+        color: $primary-color;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+    }
+}
+
+footer {
+    background-color: $background-medium;
+    padding: 40px 0;
+    width: 100%;
+    margin-top: 60px;
+}
+
+#contact {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+
+    h2 {
+        color: $text-light;
+        margin-bottom: 20px;
+    }
+
+    h4 {
+        font-style: italic;
+    }
+
+    a {
+        color: $primary-color;
+        text-decoration: none;
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: $secondary-color;
+        }
+    }
+}
+
+footer {
+    nav {
+        margin-top: 30px;
+    }
+
+    ul {
+        @include flex-center;
+        list-style: none;
+        gap: 25px;
+    }
+
+    a {
+        color: $text-color;
+        text-decoration: none;
+        font-size: 18px;
+        transition: color 0.3s ease;
+    }
+
+    img {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+    }
+}
+
+#home {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 0;
+
+    img {
+        width: 250px;
+        height: 250px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+}
+
+// @media (max-width: 768px) {
+//   #home {
+//     flex-direction: column;
+//     text-align: center;
+//   }
+
+//   #home img {
+//     width: 200px;
+//     height: 200px;
+//   }
+
+//   .projects-grid {
+//     grid-template-columns: 1fr;
+//   }
+// }
